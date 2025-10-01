@@ -8,6 +8,7 @@ import com.google.api.services.drive.model.File;
 import com.google.auth.http.HttpCredentialsAdapter;
 import com.google.auth.oauth2.ServiceAccountCredentials;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
@@ -28,6 +29,7 @@ import java.util.Collections;
  * Author: Pravin Verma
  */
 @Service("gdriveStorageService")
+@ConditionalOnProperty(name="app.storage.provider" , havingValue="gdrive")
 public class DriveStorageService implements StorageService {
 
     private final Drive drive;

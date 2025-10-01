@@ -1,6 +1,7 @@
 package com.pv.filestorage.storage;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.core.io.*;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
@@ -11,6 +12,7 @@ import java.io.*;
 import java.nio.file.*;
 
 @Service("localStorageService")
+@ConditionalOnProperty(name="app.storage.provider" , havingValue="local")
 public class LocalStorageService implements StorageService {
 
     @Value("${app.storage.local.location:./data/uploads}")

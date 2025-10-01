@@ -1,6 +1,7 @@
 package com.pv.filestorage.storage;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.core.io.*;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -26,6 +27,7 @@ import java.util.UUID;
  * Author: Pravin Verma
  */
 @Service("s3StorageService")
+@ConditionalOnProperty(name="app.storage.provider" , havingValue="s3")
 public class S3StorageService implements StorageService {
 
     private final S3Client s3;

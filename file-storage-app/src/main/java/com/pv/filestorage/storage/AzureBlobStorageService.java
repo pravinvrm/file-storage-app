@@ -3,6 +3,8 @@ package com.pv.filestorage.storage;
 import com.azure.storage.blob.*;
 import com.azure.storage.blob.sas.*;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperties;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.core.io.*;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -20,6 +22,7 @@ import java.util.UUID;
  * Author: Pravin Verma
  */
 @Service("azureStorageService")
+@ConditionalOnProperty(name="app.storage.provider" , havingValue="azure")
 public class AzureBlobStorageService implements StorageService {
 
     private final BlobContainerClient containerClient;

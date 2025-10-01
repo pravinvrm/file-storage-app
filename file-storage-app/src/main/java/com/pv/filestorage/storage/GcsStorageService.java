@@ -3,6 +3,7 @@ package com.pv.filestorage.storage;
 import com.google.cloud.ReadChannel;
 import com.google.cloud.storage.*;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.core.io.*;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -19,6 +20,7 @@ import java.util.UUID;
  * Author: Pravin Verma
  */
 @Service("gcsStorageService")
+@ConditionalOnProperty(name="app.storage.provider" , havingValue="gcs")
 public class GcsStorageService implements StorageService {
 
     private final Storage storage;
